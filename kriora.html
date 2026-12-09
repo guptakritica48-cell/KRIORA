@@ -1,1 +1,973 @@
-!
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KRIORA | Movie Ticket Booking</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #101010;
+    color: white;
+}
+
+/* HEADER */
+header {
+    background: #090909;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid #292929;
+}
+
+.logo {
+    color: #ed354b;
+    font-size: 32px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #ed354b;
+}
+
+/* HERO SECTION */
+.hero {
+    min-height: 470px;
+    padding: 90px 8%;
+    display: flex;
+    align-items: center;
+    background:
+    linear-gradient(90deg, #101010 15%, rgba(16,16,16,.7), transparent),
+    url("https://images.unsplash.com/photo-1489599849927-2ee91cede3ba")
+    center/cover;
+}
+
+.hero-content {
+    max-width: 550px;
+}
+
+.hero h1 {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: #ed354b;
+}
+
+.hero p {
+    color: #cccccc;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.btn {
+    display: inline-block;
+    background: #ed354b;
+    color: white;
+    padding: 13px 27px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: .3s;
+    border: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #bd1e33;
+}
+
+/* GENERAL SECTIONS */
+section {
+    padding: 55px 7%;
+}
+
+.section-title {
+    font-size: 29px;
+    margin-bottom: 25px;
+}
+
+.section-title span {
+    color: #ed354b;
+}
+
+/* CATEGORIES */
+.categories {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.categories a {
+    text-decoration: none;
+    color: white;
+    border: 1px solid #444;
+    padding: 11px 22px;
+    border-radius: 25px;
+    transition: .3s;
+}
+
+.categories a:hover {
+    background: #ed354b;
+    border-color: #ed354b;
+}
+
+/* MOVIE CARDS */
+.movie-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 25px;
+}
+
+.movie-card {
+    background: #1c1c1c;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: .3s;
+    border: 1px solid #292929;
+}
+
+.movie-card:hover {
+    transform: translateY(-7px);
+    border-color: #ed354b;
+}
+
+.movie-card img {
+    width: 100%;
+    height: 285px;
+    object-fit: cover;
+    display: block;
+}
+
+.movie-info {
+    padding: 16px;
+}
+
+.movie-info h3 {
+    font-size: 19px;
+    margin-bottom: 9px;
+}
+
+.movie-info p {
+    color: #aaa;
+    font-size: 13px;
+    margin-bottom: 9px;
+    line-height: 1.5;
+}
+
+.rating {
+    color: #ffc34d;
+    margin-bottom: 12px;
+}
+
+.movie-info a {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    background: #ed354b;
+    color: white;
+    padding: 10px;
+    border-radius: 5px;
+    margin-top: 10px;
+}
+
+/* MOVIE DETAILS */
+.details {
+    background: #191919;
+    border-radius: 10px;
+    padding: 30px;
+    line-height: 2;
+    border-left: 4px solid #ed354b;
+}
+
+.details p {
+    color: #ccc;
+}
+
+.details strong {
+    color: white;
+}
+
+/* SHOWTIMES */
+.showtime-card {
+    background: #1c1c1c;
+    padding: 22px;
+    border-radius: 9px;
+    margin-bottom: 20px;
+    border: 1px solid #333;
+}
+
+.showtime-card h3 {
+    margin-bottom: 15px;
+}
+
+.showtime-list {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.showtime-list a {
+    color: #5de0a0;
+    border: 1px solid #5de0a0;
+    padding: 10px 18px;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+.showtime-list a:hover {
+    background: #5de0a0;
+    color: black;
+}
+
+/* BOOKING FORM */
+.booking {
+    background: #1b1b1b;
+    padding: 30px;
+    border-radius: 12px;
+    max-width: 750px;
+    border: 1px solid #333;
+}
+
+.booking label {
+    display: block;
+    margin: 17px 0 8px;
+}
+
+.booking input,
+.booking select,
+.booking textarea {
+    width: 100%;
+    padding: 13px;
+    background: #292929;
+    border: 1px solid #444;
+    color: white;
+    border-radius: 5px;
+    outline: none;
+}
+
+.booking input:focus,
+.booking select:focus,
+.booking textarea:focus {
+    border-color: #ed354b;
+}
+
+.booking select option {
+    background: #292929;
+}
+
+.booking .btn {
+    margin-top: 22px;
+    width: 100%;
+    font-size: 16px;
+}
+
+/* SEAT SELECTION */
+.seat-layout {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 15px 0;
+}
+
+.seat-layout input {
+    display: none;
+}
+
+.seat-layout label {
+    margin: 0;
+    border: 1px solid #555;
+    color: #ddd;
+    padding: 10px 14px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.seat-layout input:checked + label {
+    background: #ed354b;
+    border-color: #ed354b;
+    color: white;
+}
+
+/* RATINGS */
+.rating-section {
+    background: #191919;
+    padding: 30px;
+    border-radius: 10px;
+    max-width: 750px;
+}
+
+.stars {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    gap: 7px;
+    margin: 15px 0;
+}
+
+.stars input {
+    display: none;
+}
+
+.stars label {
+    font-size: 32px;
+    color: #555;
+    cursor: pointer;
+}
+
+.stars label:hover,
+.stars label:hover ~ label,
+.stars input:checked ~ label {
+    color: #ffc34d;
+}
+
+.rating-section textarea {
+    width: 100%;
+    background: #292929;
+    border: 1px solid #444;
+    color: white;
+    padding: 13px;
+    border-radius: 5px;
+    margin: 15px 0;
+    resize: vertical;
+}
+
+/* FOOTER */
+footer {
+    background: #080808;
+    padding: 35px 7%;
+    text-align: center;
+    color: #aaa;
+    line-height: 2;
+    border-top: 1px solid #292929;
+}
+
+footer h2 {
+    color: #ed354b;
+    letter-spacing: 3px;
+}
+
+/* RESPONSIVE DESIGN */
+@media(max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    nav a {
+        margin: 0;
+        font-size: 13px;
+    }
+
+    .hero {
+        min-height: 390px;
+        padding: 60px 7%;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    section {
+        padding: 40px 5%;
+    }
+
+    .movie-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .movie-card img {
+        height: 220px;
+    }
+}
+
+@media(max-width: 380px) {
+    .movie-container {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="logo">KRIORA</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#movies">Movies</a>
+        <a href="#showtimes">Showtimes</a>
+        <a href="#booking">Book Tickets</a>
+        <a href="#ratings">Ratings</a>
+    </nav>
+</header>
+
+<!-- HERO SECTION -->
+<div class="hero" id="home">
+    <div class="hero-content">
+        <h1>WELCOME TO <span>KRIORA</span></h1>
+
+        <p>
+            Experience the magic of cinema!
+            Discover the latest movies, explore different
+            languages, choose your favourite seats and
+            enjoy unforgettable movie moments.
+        </p>
+
+        <a href="#movies" class="btn">Explore Movies</a>
+        <a href="#booking" class="btn">Book Now</a>
+    </div>
+</div>
+
+<!-- MOVIE CATEGORIES -->
+<section id="movies">
+
+    <h2 class="section-title">Explore <span>Categories</span></h2>
+
+    <div class="categories">
+        <a href="#hindi">Hindi</a>
+        <a href="#punjabi">Punjabi</a>
+        <a href="#hollywood">Hollywood</a>
+        <a href="#animation">Animation</a>
+        <a href="#south">South Indian</a>
+        <a href="#all">All Movies</a>
+    </div>
+
+    <!-- HINDI MOVIES -->
+    <h2 class="section-title" id="hindi">Hindi <span>Movies</span></h2>
+
+    <div class="movie-container">
+
+        <div class="movie-card">
+            <img src="https://image.tmdb.org/t/p/w500/9gk7adHYeDvHkCSEqAvQNLV5Uge.jpg"
+                 alt="Inception poster">
+            <div class="movie-info">
+                <h3>Inception</h3>
+                <p>Action | Sci-Fi | Thriller</p>
+                <p>English / Hindi</p>
+                <div class="rating">★ 8.8/10</div>
+                <a href="#booking">Book Tickets</a>
+            </div>
+        </div>
+
+        <div class="movie-card">
+            <img src="https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg"
+                 alt="Interstellar poster">
+            <div class="movie-info">
+                <h3>Interstellar</h3>
+                <p>Sci-Fi | Adventure</p>
+                <p>English / Hindi</p>
+                <div class="rating">★ 8.7/10</div>
+                <a href="#booking">Book Tickets</a>
+            </div>
+        </div>
+
+        <div class="movie-card">
+            <img src="https://image.tmdb.org/t/p/w500/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg"
+                 alt="Oppenheimer poster">
+            <div class="movie-info">
+                <h3>Oppenheimer</h3>
+                <p>Drama | History | Thriller</p>
+                <p>English / Hindi</p>
+                <div class="rating">★ 8.3/10</div>
+                <a href="#booking">Book Tickets</a>
+            </div>
+        </div>
+
+        <div class="movie-card">
+            <img src="https://image.tmdb.org/t/p/w500/8YFL5QQVPy3AgrEQxNYVSgiPEbe.jpg"
+                 alt="Dune poster">
+            <div class="movie-info">
+                <h3>Dune</h3>
+                <p>Adventure | Sci-Fi</p>
+                <p>English / Hindi</p>
+                <div class="rating">★ 8.0/10</div>
+                <a href="#booking">Book Tickets</a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- PUNJABI MOVIES -->
+    <h2 class="section-title" id="punjabi" style="margin-top:55px">
+        Punjabi <span>Movies</span>
+    </h2>
+
+    <div class="movie-container">
+
+        <div class="movie-card">
+            <img src="images (4).jpg"
+                 alt="Punjabi cinema">
+            <div class="movie-info">
+                <h3>Carry On Jatta</h3>
+                <p>Comedy | Romance</p>
+                <p>Punjabi</p>
+                <div class="rating">★ 8.0/10</div>
+                <a href="#booking">Book Tickets</a>
+            </div>
+        </div>
+
+        <div class="movie-card">
+            <img src="jatt.jpg"
+                 alt="Punjabi cinema">
+            <div class="movie-info">
+                <h3>Jatt & Juliet</h3>
+                <p>Comedy | Romance</p>
+                <p>Punjabi</p>
+                <div class="rating">★ 8.2/10</div>
+                <a href="#booking">Book Tickets</a>
+            </div>
+        </div>
+
+        <div class="movie-card">
+            <img src="images (5).jpg"
+                 alt="Punjabi cinema">
+            <div class="movie-info">
+                <h3>Qismat</h3>
+                <p>Romance | Drama</p>
+                <p>Punjabi</p>
+                <div class="rating">★ 8.1/10</div>
+                <a href="#booking">Book Tickets</a>
+            </div>
+        </div>
+
+        <div class="movie-card">
+            <img src="Shadaa_Film_Poster.jpg"
+                 alt="Punjabi cinema">
+            <div class="movie-info">
+                <h3>Shadaa</h3>
+                <p>Comedy | Romance</p>
+                <p>Punjabi</p>
+                <div class="rating">★ 7.5/10</div>
+                <a href="#booking">Book Tickets</a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- HOLLYWOOD MOVIES -->
+    <h2 class="section-title" id="hollywood" style="margin-top:55px">
+        Hollywood <span>Movies</span>
+    </h2>
+
+    <div class="movie-container">
+
+        <div class="movie-card">
+            <img src="images (6).jpg"
+                 alt="Spider-Man poster">
+            <div class="movie-info">
+                <h3>Spider-Man: Across the Spider-Verse</h3>
+                <p>Action | Animation</p>
+                <div class="rating">★ 8.6/10</div>
+                <a href="#booking">Book Tickets</a>
+            </div>
+        </div>
+
+        <div class="movie-card">
+            <img src="https://image.tmdb.org/t/p/w500/1pdfLvkbY9ohJlCjQH2CZjjYVvJ.jpg"
+                 alt="Dune Part Two poster">
+            <div class="movie-info">
+                <h3>Dune: Part Two</h3>
+                <p>Sci-Fi | Adventure</p>
+                <div class="rating">★ 8.5/10</div>
+                <a href="#booking">Book Tickets</a>
+            </div>
+        </div>
+
+        <div class="movie-card">
+            <img src="https://image.tmdb.org/t/p/w500/8cdWjvZQUExUUTzyp4t6EDMubfO.jpg"
+                 alt="Deadpool poster">
+            <div class="movie-info">
+                <h3>Deadpool & Wolverine</h3>
+                <p>Action | Comedy</p>
+                <div class="rating">★ 7.5/10</div>
+                <a href="#booking">Book Tickets</a>
+            </div>
+        </div>
+
+        <div class="movie-card">
+            <img src="https://image.tmdb.org/t/p/w500/5qGIxdEO841C0tdY8vOdLoRVrr0.jpg"
+                 alt="The Batman poster">
+            <div class="movie-info">
+                <h3>The Batman</h3>
+                <p>Action | Crime</p>
+                <div class="rating">★ 7.8/10</div>
+                <a href="#booking">Book Tickets</a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ANIMATION MOVIES -->
+    <h2 class="section-title" id="animation" style="margin-top:55px">
+        Animation <span>Movies</span>
+    </h2>
+
+    <div class="movie-container">
+
+        <div class="movie-card">
+            <img src="https://image.tmdb.org/t/p/w500/qNBAXBIQlnOThrVvA6mA2B5ggV6.jpg"
+                 alt="The Super Mario Bros">
+            <div class="movie-info">
+                <h3>The Super Mario Bros</h3>
+                <p>Animation | Adventure</p>
+                <div class="rating">★ 7.0/10</div>
+                <a href="#booking">Book Tickets</a>
+            </div>
+        </div>
+
+        <div class="movie-card">
+            <img src="https://image.tmdb.org/t/p/w500/kCGlIMHnOm8JPXq3rXM6c5wMxcT.jpg"
+                 alt="Inside Out 2">
+            <div class="movie-info">
+                <h3>Inside Out 2</h3>
+                <p>Animation | Comedy</p>
+                <div class="rating">★ 7.6/10</div>
+                <a href="#booking">Book Tickets</a>
+            </div>
+        </div>
+
+        <div class="movie-card">
+            <img src="images (7).jpg"
+                 alt="Kung Fu Panda">
+            <div class="movie-info">
+                <h3>Kung Fu Panda 4</h3>
+                <p>Animation | Action</p>
+                <div class="rating">★ 6.3/10</div>
+                <a href="#booking">Book Tickets</a>
+            </div>
+        </div>
+
+        <div class="movie-card">
+            <img src="frozen.jpeg"
+                 alt="Frozen">
+            <div class="movie-info">
+                <h3>Frozen</h3>
+                <p>Animation | Fantasy</p>
+                <div class="rating">★ 7.4/10</div>
+                <a href="#booking">Book Tickets</a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- SOUTH INDIAN MOVIES -->
+    <h2 class="section-title" id="south" style="margin-top:55px">
+        South Indian <span>Movies</span>
+    </h2>
+
+    <div class="movie-container">
+
+        <div class="movie-card">
+            <img src="rrr.jpg"
+                 alt="RRR">
+            <div class="movie-info">
+                <h3>RRR</h3>
+                <p>Action | Drama</p>
+                <div class="rating">★ 7.8/10</div>
+                <a href="#booking">Book Tickets</a>
+            </div>
+        </div>
+
+        <div class="movie-card">
+            <img src="images (3).jpg"
+                 alt="Kantara">
+            <div class="movie-info">
+                <h3>Kantara</h3>
+                <p>Action | Thriller</p>
+                <div class="rating">★ 8.2/10</div>
+                <a href="#booking">Book Tickets</a>
+            </div>
+        </div>
+
+        <div class="movie-card">
+            <img src="bahubali.jpg"
+                 alt="Bahubali">
+            <div class="movie-info">
+                <h3>Bahubali</h3>
+                <p>Action | Fantasy</p>
+                <div class="rating">★ 8.0/10</div>
+                <a href="#booking">Book Tickets</a>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- MOVIE DETAILS -->
+<section id="all">
+    <h2 class="section-title">Movie <span>Information</span></h2>
+
+    <div class="details">
+        <h2>Featured Movie: Inception</h2>
+        <p><strong>Genre:</strong> Science Fiction / Thriller</p>
+        <p><strong>Language:</strong> English / Hindi</p>
+        <p><strong>Duration:</strong> 2 Hours 28 Minutes</p>
+        <p><strong>Director:</strong> Christopher Nolan</p>
+        <p><strong>Cast:</strong> Leonardo DiCaprio, Joseph Gordon-Levitt,
+        Elliot Page, Tom Hardy, Ken Watanabe</p>
+        <p><strong>Rating:</strong> ★ 8.8/10</p>
+        <p><strong>Story:</strong> A skilled thief enters people's dreams
+        to steal secrets and is given an unusual mission.</p>
+    </div>
+</section>
+
+<!-- SHOWTIMES -->
+<section id="showtimes">
+
+    <h2 class="section-title">Available <span>Showtimes</span></h2>
+
+    <div class="showtime-card">
+        <h3>Inception</h3>
+        <p style="color:#aaa;margin-bottom:15px;">Today | PVR Cinemas</p>
+        <div class="showtime-list">
+            <a href="#booking">10:00 AM</a>
+            <a href="#booking">1:30 PM</a>
+            <a href="#booking">4:30 PM</a>
+            <a href="#booking">7:30 PM</a>
+            <a href="#booking">10:30 PM</a>
+        </div>
+    </div>
+
+    <div class="showtime-card">
+        <h3>Interstellar</h3>
+        <p style="color:#aaa;margin-bottom:15px;">Today | Cinepolis</p>
+        <div class="showtime-list">
+            <a href="#booking">9:30 AM</a>
+            <a href="#booking">12:30 PM</a>
+            <a href="#booking">3:30 PM</a>
+            <a href="#booking">6:30 PM</a>
+            <a href="#booking">9:30 PM</a>
+        </div>
+    </div>
+
+    <div class="showtime-card">
+        <h3>Carry On Jatta</h3>
+        <p style="color:#aaa;margin-bottom:15px;">Today | PVR Cinemas</p>
+        <div class="showtime-list">
+            <a href="#booking">11:00 AM</a>
+            <a href="#booking">2:00 PM</a>
+            <a href="#booking">5:00 PM</a>
+            <a href="#booking">8:00 PM</a>
+        </div>
+    </div>
+
+    <div class="showtime-card">
+        <h3>Inside Out 2</h3>
+        <p style="color:#aaa;margin-bottom:15px;">Today | Cinepolis</p>
+        <div class="showtime-list">
+            <a href="#booking">10:30 AM</a>
+            <a href="#booking">1:00 PM</a>
+            <a href="#booking">4:00 PM</a>
+            <a href="#booking">7:00 PM</a>
+        </div>
+    </div>
+
+</section>
+
+<!-- BOOKING SECTION -->
+<section id="booking">
+
+    <h2 class="section-title">Book Your <span>Tickets</span></h2>
+
+    <div class="booking">
+
+        <form action="#confirmation" method="get">
+
+            <label for="movie">Select Movie</label>
+            <select id="movie" name="movie" required>
+                <option value="">Choose your movie</option>
+                <option>Inception</option>
+                <option>Interstellar</option>
+                <option>Oppenheimer</option>
+                <option>Dune</option>
+                <option>Carry On Jatta</option>
+                <option>Jatt & Juliet</option>
+                <option>Qismat</option>
+                <option>Spider-Man: Across the Spider-Verse</option>
+                <option>Dune: Part Two</option>
+                <option>Deadpool & Wolverine</option>
+                <option>Inside Out 2</option>
+                <option>Kung Fu Panda 4</option>
+                <option>RRR</option>
+            </select>
+
+            <label for="date">Select Date</label>
+            <input type="date" id="date" name="date" required>
+
+            <label for="theatre">Select Theatre</label>
+            <select id="theatre" name="theatre" required>
+                <option value="">Choose theatre</option>
+                <option>PVR Cinemas</option>
+                <option>Cinepolis</option>
+                <option>INOX</option>
+            </select>
+
+            <label for="time">Select Show Time</label>
+            <select id="time" name="time" required>
+                <option value="">Choose showtime</option>
+                <option>10:00 AM</option>
+                <option>1:30 PM</option>
+                <option>4:30 PM</option>
+                <option>7:30 PM</option>
+                <option>10:30 PM</option>
+            </select>
+
+            <label>Select Your Seats</label>
+
+            <div class="seat-layout">
+                <input type="checkbox" id="a1" name="seat" value="A1">
+                <label for="a1">A1</label>
+
+                <input type="checkbox" id="a2" name="seat" value="A2">
+                <label for="a2">A2</label>
+
+                <input type="checkbox" id="a3" name="seat" value="A3">
+                <label for="a3">A3</label>
+
+                <input type="checkbox" id="a4" name="seat" value="A4">
+                <label for="a4">A4</label>
+
+                <input type="checkbox" id="b1" name="seat" value="B1">
+                <label for="b1">B1</label>
+
+                <input type="checkbox" id="b2" name="seat" value="B2">
+                <label for="b2">B2</label>
+
+                <input type="checkbox" id="b3" name="seat" value="B3">
+                <label for="b3">B3</label>
+
+                <input type="checkbox" id="b4" name="seat" value="B4">
+                <label for="b4">B4</label>
+            </div>
+
+            <label for="quantity">Number of Tickets</label>
+            <select id="quantity" name="quantity" required>
+                <option value="1">1 Ticket</option>
+                <option value="2">2 Tickets</option>
+                <option value="3">3 Tickets</option>
+                <option value="4">4 Tickets</option>
+                <option value="5">5 Tickets</option>
+            </select>
+
+            <label for="name">Your Name</label>
+            <input type="text" id="name" name="name"
+                   placeholder="Enter your name" required>
+
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email"
+                   placeholder="Enter your email" required>
+
+            <button type="submit" class="btn">Proceed to Booking</button>
+
+        </form>
+    </div>
+
+    <div id="confirmation" style="margin-top:25px;color:#5de0a0;">
+        Booking form submitted in demo mode. No actual ticket has been reserved.
+    </div>
+
+</section>
+
+<!-- RATINGS SECTION -->
+<section id="ratings">
+
+    <h2 class="section-title">Rate Your <span>Experience</span></h2>
+
+    <div class="rating-section">
+
+        <h3>Share Your Movie Experience</h3>
+
+        <form action="#ratings" method="get">
+
+            <label for="review-movie" style="display:block;margin-top:20px;">
+                Select Movie
+            </label>
+
+            <select id="review-movie" name="review-movie"
+                    style="width:100%;padding:12px;background:#292929;color:white;border:1px solid #444;">
+                <option>Inception</option>
+                <option>Interstellar</option>
+                <option>Carry On Jatta</option>
+                <option>Inside Out 2</option>
+                <option>RRR</option>
+                <option>Frozen</option>
+                <option>Kantara</option>
+                <option>Bahubali</option>
+                <option>The super Mario Bros</option>
+            </select>
+
+            <p style="margin-top:20px;">Give your rating:</p>
+
+            <div class="stars">
+                <input type="radio" id="star5" name="rating" value="5">
+                <label for="star5">★</label>
+
+                <input type="radio" id="star4" name="rating" value="4">
+                <label for="star4">★</label>
+
+                <input type="radio" id="star3" name="rating" value="3">
+                <label for="star3">★</label>
+
+                <input type="radio" id="star2" name="rating" value="2">
+                <label for="star2">★</label>
+
+                <input type="radio" id="star1" name="rating" value="1">
+                <label for="star1">★</label>
+            </div>
+
+            <textarea name="review" rows="4"
+                      placeholder="Write your movie review here..."></textarea>
+
+            <button type="submit" class="btn">Submit Review</button>
+
+        </form>
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <h2>KRIORA</h2>
+    <p>Your Movie. Your Moment. Your Magic.</p>
+    <p>Explore Movies | Book Tickets | Enjoy Cinema</p>
+    <p>© 2026 KRIORA. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
